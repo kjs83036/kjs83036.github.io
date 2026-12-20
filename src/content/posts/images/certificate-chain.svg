@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="232" viewBox="0 0 720 232" role="img" aria-label="인증서의 신뢰 사슬" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1f2933">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#52606d"/></marker></defs>
+<rect width="720" height="232" rx="10" fill="#ffffff"/>
+<rect x="24" y="44" width="180" height="64" rx="6" fill="#dbeafe" stroke="#9aa5b1"/><text x="114.0" y="70.0" text-anchor="middle" font-weight="700">서버 인증서</text><text x="114.0" y="92.0" text-anchor="middle">shop.test</text>
+<rect x="270" y="44" width="180" height="64" rx="6" fill="#fde7c7" stroke="#9aa5b1"/><text x="360.0" y="70.0" text-anchor="middle" font-weight="700">중간 인증서</text><text x="360.0" y="92.0" text-anchor="middle">발급을 맡은 기관</text>
+<rect x="516" y="44" width="180" height="64" rx="6" fill="#d9f2e1" stroke="#9aa5b1"/><text x="606.0" y="70.0" text-anchor="middle" font-weight="700">루트 인증서</text><text x="606.0" y="92.0" text-anchor="middle">최상위 기관</text>
+<path d="M208 76L266 76" stroke="#52606d" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M454 76L512 76" stroke="#52606d" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="237" y="30" text-anchor="middle" fill="#52606d">누가 서명했나?</text>
+<text x="483" y="30" text-anchor="middle" fill="#52606d">누가 서명했나?</text>
+<path d="M606 112L606 152" stroke="#52606d" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="436" y="156" width="260" height="48" rx="6" fill="#eef1f4" stroke="#9aa5b1"/><text x="566.0" y="185.0" text-anchor="middle">브라우저의 믿는 목록에 있는가</text>
+<path d="M432 180L336 180" stroke="#52606d" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="384" y="170" text-anchor="middle" fill="#52606d">있으면</text>
+<rect x="152" y="156" width="180" height="48" rx="6" fill="#d9f2e1" stroke="#9aa5b1"/><text x="242.0" y="185.0" text-anchor="middle">서버를 믿는다</text>
+</svg>
