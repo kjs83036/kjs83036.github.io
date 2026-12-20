@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="296" viewBox="0 0 720 296" role="img" aria-label="암호화는 양방향, 해싱은 한 방향" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#1f2933">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#52606d"/></marker></defs>
+<rect width="720" height="296" rx="10" fill="#ffffff"/>
+<text x="24" y="36" font-weight="700">암호화: 키가 있으면 오갈 수 있다</text>
+<rect x="24" y="64" width="170" height="48" rx="6" fill="#dbeafe" stroke="#9aa5b1"/><text x="109.0" y="93" text-anchor="middle">pass1234</text>
+<rect x="526" y="64" width="170" height="48" rx="6" fill="#fde7c7" stroke="#9aa5b1"/><text x="611.0" y="93" text-anchor="middle">암호문</text>
+<path d="M198 78H520" stroke="#52606d" stroke-width="1.5"  marker-end="url(#a)"/><text x="359.0" y="70" text-anchor="middle" fill="#52606d">키로 암호화</text>
+<path d="M522 98H200" stroke="#52606d" stroke-width="1.5"  marker-end="url(#a)"/><text x="361.0" y="118" text-anchor="middle" fill="#52606d">키로 복호화</text>
+<path d="M24 148H696" stroke="#9aa5b1" stroke-dasharray="4 4"/>
+<text x="24" y="184" font-weight="700">해싱: 한 방향으로만 간다</text>
+<rect x="24" y="212" width="170" height="48" rx="6" fill="#dbeafe" stroke="#9aa5b1"/><text x="109.0" y="241" text-anchor="middle">pass1234</text>
+<rect x="526" y="212" width="170" height="48" rx="6" fill="#d9f2e1" stroke="#9aa5b1"/><text x="611.0" y="241" text-anchor="middle">해시</text>
+<path d="M198 226H520" stroke="#52606d" stroke-width="1.5"  marker-end="url(#a)"/><text x="359.0" y="218" text-anchor="middle" fill="#52606d">해시 계산</text>
+<path d="M522 246H376M344 246H204" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M352 238l16 16M368 238l-16 16" stroke="#b42318" stroke-width="2.5"/><text x="360" y="276" text-anchor="middle" fill="#52606d">되돌리는 계산이 없다</text>
+</svg>
