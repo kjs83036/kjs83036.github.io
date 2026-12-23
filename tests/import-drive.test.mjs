@@ -123,8 +123,20 @@ describe('드라이브 가져오기', { concurrency: 3 }, () => {
     });
     assert.equal(result.code, 1);
     assert.deepEqual(result.files, ['2026-12-25-f-good.md']);
-    assert.match(result.output, /a-no-title\.md 건너뜀 - 필수 항목 확인 필요: title\n/);
+    assert.match(result.output, /a-no-title\.md 건너뜀 - 항목 확인 필요: title\n/);
     for (const name of ['b-future', 'c-no-image', 'd-bad-yaml', 'e-path']) assert.match(result.output, new RegExp(`${name}\\.md 건너뜀`));
+  });
+
+  test('카테고리는 없어도 가져오고, 목록에 없는 이름이면 건너뛴다', async () => {
+    const withCategory = (name) => post('2026-12-25').replace('tags:', `category: "${name}"\ntags:`);
+    const result = await run({
+      '2026-12-25-known.md': withCategory('보안'),
+      '2026-12-25-none.md': post('2026-12-25'),
+      '2026-12-25-unknown.md': withCategory('비밀분류'),
+    });
+    assert.equal(result.code, 1);
+    assert.deepEqual(result.files, ['2026-12-25-known.md', '2026-12-25-none.md']);
+    assert.match(result.output, /unknown\.md 건너뜀 - 항목 확인 필요: category\n/);
   });
 
   test('이름 형식이 다른 파일은 개수만 알린다', async () => {

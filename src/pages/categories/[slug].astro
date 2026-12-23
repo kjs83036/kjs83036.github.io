@@ -1,0 +1,20 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { categories, categoryNames } from '../../lib/categories';
+import { getPublishedPosts } from '../../lib/posts';
+
+// 발행된 글이 없는 카테고리는 페이지를 만들지 않는다.
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return categoryNames
+    .filter((name) => posts.some(({ data }) => data.category === name))
+    .map((name) => ({ params: { slug: categories[name] }, props: { category: name } }));
+}
+
+const { category } = Astro.props;
+---
+<Base title={`${category} | 개발 기록`} description={`${category} 글 모음`}>
+  <h1>{category}</h1>
+  <PostList category={category} />
+</Base>

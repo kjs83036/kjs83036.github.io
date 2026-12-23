@@ -1,6 +1,7 @@
 ---
 title: "HTTPS 인증서: 브라우저는 처음 보는 서버를 어떻게 믿을까"
 publishDate: "2026-12-21"
+category: "보안"
 tags: ["네트워크", "HTTPS", "인증서", "Let's Encrypt"]
 sourceIds: ["S-0008", "S-0009", "S-0010"]
 summary: "인증서가 무엇을 증명하는지, 브라우저가 그것을 왜 믿는지 직접 만든 인증 기관으로 실험하며 설명합니다."
