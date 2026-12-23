@@ -14,7 +14,7 @@ const POST_NAME = /^(\d{4}-\d{2}-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const IMAGE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(?:svg|png|jpe?g|webp|gif)$/;
 const IMAGE_LINK = /!\[[^\]]*\]\(\s*<?(?:\.\/)?images\/([^)\s>]+)/g;
 const FOLDER = 'application/vnd.google-apps.folder';
-const FIELDS = ['title', 'publishDate', 'tags', 'sourceIds', 'summary'];
+const FIELDS = ['title', 'publishDate', 'category', 'tags', 'sourceIds', 'summary'];
 const astro = join(dirname(createRequire(import.meta.url).resolve('astro/package.json')), 'bin', 'astro.mjs');
 
 async function drive(path, params) {
@@ -70,7 +70,7 @@ async function buildProblem() {
   });
   if (!failed) return '';
   const fields = FIELDS.filter((field) => new RegExp(`^\\s*(?:\\*\\*)?${field}\\b`, 'm').test(output));
-  return fields.length ? `필수 항목 확인 필요: ${fields.join(', ')}` : '사이트 빌드 실패';
+  return fields.length ? `항목 확인 필요: ${fields.join(', ')}` : '사이트 빌드 실패';
 }
 
 /** 글 하나를 가져온다. 문제가 있으면 이 글이 만든 파일만 되돌리고 오류를 던진다. */

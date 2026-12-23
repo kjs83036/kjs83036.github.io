@@ -1,6 +1,7 @@
 ---
 title: "bcrypt cost: 비밀번호 해시는 왜 일부러 느리게 만들까"
 publishDate: "2026-12-23"
+category: "보안"
 tags: ["보안", "해싱", "bcrypt"]
 sourceIds: ["S-0012", "S-0013"]
 summary: "bcrypt의 cost를 4부터 14까지 바꿔 가며 해시 한 번에 걸리는 시간을 쟀습니다. cost가 1 오를 때마다 시간이 두 배가 되는 이유와, 그 느림이 비밀번호를 지키는 방식을 설명합니다."

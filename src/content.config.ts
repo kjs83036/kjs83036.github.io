@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { categoryNames } from './lib/categories';
 
 // 따옴표 없는 YAML 날짜는 Date 로 읽히므로 문자열로 맞춘다.
 const calendarDate = z.preprocess(
@@ -19,6 +20,7 @@ const posts = defineCollection({
   schema: z.strictObject({
     title: z.string().min(1),
     publishDate: calendarDate,
+    category: z.enum(categoryNames).optional(), // 없으면 전체 목록에만 나온다.
     tags: z.array(z.string().min(1)),
     sourceIds: z.array(z.string().regex(/^S-\d{4,}$/)).min(1),
     summary: z.string().min(1),

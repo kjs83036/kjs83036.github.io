@@ -1,0 +1,37 @@
+---
+import { categoryNames, categoryPath, type Category } from '../lib/categories';
+import { getPublishedPosts } from '../lib/posts';
+
+interface Props {
+  category?: Category;
+}
+const { category } = Astro.props;
+const all = await getPublishedPosts();
+const posts = category ? all.filter(({ data }) => data.category === category) : all;
+const links = [
+  { name: '전체', path: '/', count: all.length, current: !category },
+  ...categoryNames.map((name) => ({
+    name,
+    path: categoryPath(name),
+    count: all.filter(({ data }) => data.category === name).length,
+    current: name === category,
+  })),
+].filter(({ count }) => count > 0);
+---
+{links.length > 1 && (
+  <nav class="categories" aria-label="카테고리">
+    {links.map(({ name, path, count, current }) => (
+      <a href={path} aria-current={current ? 'page' : undefined}>{name} <span>{count}</span></a>
+    ))}
+  </nav>
+)}
+{posts.length === 0 && <p>아직 발행한 글이 없습니다.</p>}
+<ul class="posts">
+  {posts.map(({ id, data }) => (
+    <li>
+      <p class="meta"><time datetime={data.publishDate}>{data.publishDate}</time>{!category && data.category && ` · ${data.category}`}</p>
+      <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
+      <p>{data.summary}</p>
+    </li>
+  ))}
+</ul>

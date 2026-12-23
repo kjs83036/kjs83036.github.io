@@ -10,13 +10,14 @@ const tmp = join(root, '.test-tmp');
 const astro = join(root, 'node_modules', 'astro', 'bin', 'astro.mjs');
 
 const day = (offset) => new Date(Date.now() + (9 + 24 * offset) * 3600_000).toISOString().slice(0, 10);
-const post = (title, publishDate, drop) =>
+const post = (title, publishDate, drop, extra = []) =>
   `---\n${[
     `title: "${title}"`,
     `publishDate: ${publishDate}`,
     'tags: ["시험"]',
     'sourceIds: ["S-0001"]',
     'summary: "요약"',
+    ...extra,
   ].filter((line) => !drop || !line.startsWith(drop)).join('\n')}\n---\n\n본문 ${title}\n`;
 
 async function build(posts, env = {}) {
@@ -31,7 +32,8 @@ async function build(posts, env = {}) {
       (error, stdout, stderr) => done({ code: error ? error.code : 0, output: stdout + stderr }));
   });
   const has = (path) => access(join(dir, 'dist', path)).then(() => true, () => false);
-  return { code, output, has, index: () => readFile(join(dir, 'dist/index.html'), 'utf8') };
+  const page = (path) => readFile(join(dir, 'dist', path, 'index.html'), 'utf8');
+  return { code, output, has, page, index: () => page('') };
 }
 
 after(() => rm(tmp, { recursive: true, force: true }));
@@ -67,6 +69,32 @@ describe('빌드', { concurrency: 3 }, () => {
       assert.match(result.output, new RegExp(field));
     });
   }
+
+  test('카테고리 페이지에는 그 카테고리의 발행된 글만 나온다', async () => {
+    const result = await build({
+      security: post('보안글', day(0), undefined, ['category: "보안"']),
+      vision: post('비전글', day(0), undefined, ['category: "컴퓨터 비전"']),
+      later: post('내일글', day(1), undefined, ['category: "데이터 분석"']),
+      none: post('미분류글', day(0)),
+    });
+    assert.equal(result.code, 0, result.output);
+    const home = await result.index();
+    for (const title of ['보안글', '비전글', '미분류글']) assert.match(home, new RegExp(title));
+    assert.match(home, /href="\/categories\/security\/"/);
+    assert.doesNotMatch(home, /데이터 분석/);
+    const page = await result.page('categories/security');
+    assert.match(page, /보안글/);
+    assert.doesNotMatch(page, /비전글|미분류글|내일글/);
+    assert.match(await result.page('posts/security'), /href="\/categories\/security\/"/);
+    assert.doesNotMatch(await result.page('posts/none'), /\/categories\//);
+    assert.ok(!(await result.has('categories/data-analysis/index.html')));
+  });
+
+  test('목록에 없는 카테고리면 실패한다', async () => {
+    const result = await build({ bad: post('글', day(0), undefined, ['category: "없는 카테고리"']) });
+    assert.notEqual(result.code, 0);
+    assert.match(result.output, /category/);
+  });
 
   test('없는 날짜면 실패한다', async () => {
     const result = await build({ bad: post('글', '"2026-02-30"') });

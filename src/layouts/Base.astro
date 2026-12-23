@@ -34,7 +34,11 @@ const { title, description } = Astro.props;
   header a { color: inherit; text-decoration: none; }
   h1, h2, h3 { line-height: 1.35; }
   h2 { margin-top: 2.5rem; }
-  time, .tags { color: light-dark(#595959, #a6a6a6); font-size: 0.9rem; }
+  .meta, .tags, .categories span { color: light-dark(#595959, #a6a6a6); font-size: 0.9rem; }
+  .meta { margin: 0; }
+  .categories { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 2rem; }
+  .categories a { padding: 0.25rem 0; }
+  .categories [aria-current] { color: inherit; font-weight: 700; text-decoration: none; }
   .posts { list-style: none; padding: 0; }
   .posts li { margin-bottom: 2rem; }
   .posts h2 { margin: 0; font-size: 1.2rem; }
