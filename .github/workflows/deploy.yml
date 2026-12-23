@@ -16,13 +16,54 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 드라이브 발행 폴더에서 발행일이 된 글을 main 에 커밋한다. 설정 전에는 건너뛴다. (docs/drive-publish.md)
+  import:
+    if: vars.DRIVE_FOLDER_ID != '' && github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
+          create_credentials_file: false
+          token_format: access_token
+          access_token_lifetime: 900s
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+      - run: node scripts/import-drive.mjs
+        env:
+          DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID }}
+          DRIVE_TOKEN: ${{ steps.google.outputs.access_token }}
+      # 문제가 있는 글은 위에서 이미 되돌렸으므로, 나머지 글은 실패로 끝났어도 커밋한다.
+      - if: ${{ !cancelled() }}
+        run: |
+          git add src/content/posts
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "feat(post): 드라이브 글 발행 ($(TZ=Asia/Seoul date +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main
   build:
+    needs: import
+    if: ${{ !cancelled() }} # 가져오기가 실패하거나 건너뛰어도 저장소에 있는 글은 배포한다.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # 방금 커밋한 글까지 포함하도록 브랜치의 최신 상태를 받는다.
       - uses: withastro/action@v6
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
